@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalos de la familia</title>
+<meta name="claude:search" content="Lista navideña de deseos de regalo para un amigo secreto familiar. Cada persona tiene una tarjeta con sus opciones, tallas y fotos de referencia, y se puede filtrar por familia o por nombre. Estilo festivo en rojo, verde pino y dorado, pensado para el celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#14100f);--card:light-dark(#fff,#221b1a);--ink:light-dark(#2a1a17,#f5ece4);--soft:light-dark(#6f5a52,#c9b8ad);--red:#b3122e;--pine:light-dark(#1f5b3f,#4fa47a);--gold:#d9a521;--line:light-dark(#eadfd3,#3a2f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:28px 16px 34px;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:auto;position:relative}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:8px 0 0;font-size:17px;opacity:.95}
+.tope{display:inline-block;margin-top:14px;background:var(--gold);color:#2a1a00;font-weight:700;padding:8px 14px;border-radius:999px}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 13px}
+</style>
+<header><div class="snow"></div><div class="in">
+<h1>Regalos de la familia</h1>
+<p>Busca a la persona que te tocó y mira qué le gustaría recibir.</p>
+<span class="tope">Mínimo 50 soles</span>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+nav .in{max-width:1240px;margin:auto;display:grid;gap:10px}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.chip.fam{border-color:var(--pine);color:var(--pine)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.fam[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){nav{position:static}}
+</style>
+<nav><div class="in">
+<div class="row" id="fams"></div>
+<div class="row" id="people"></div>
+</div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+.fam-t{font-size:26px;color:var(--pine);margin:26px 0 12px}
+.fam-t:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:16px;padding:18px}
+.card h3{font-size:28px}
+.card .by{color:var(--soft);font-size:14px;margin-top:2px}
+.card ul{margin:12px 0 0;padding-left:20px}
+.card li{margin:5px 0}
+.card li::marker{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{background:light-dark(#f3ebe0,#2e2523);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}
+.note{margin-top:12px;font-size:15px;color:var(--soft);font-style:italic}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.pics button{padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:#fff}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.wait{border-top-color:var(--line);opacity:.8}
+.wait p{margin:12px 0 0;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+#zoom{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+#zoom::backdrop{background:rgba(0,0,0,.85)}
+#zoom img{max-width:94vw;max-height:88vh;display:block;border-radius:12px}
+#zoom button{display:block;margin:10px auto 0;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:#000;font-weight:700}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 32px}
+</style>
+<main id="list"></main>
+<dialog id="zoom"><img id="zimg" alt=""><button id="zclose" type="button">Cerrar</button></dialog>
+<footer>Las fotos son referencias que mandó cada uno en el grupo.</footer>
+
+<script>
+{
+const D=[
+{f:1,n:'Sabino',by:'Enviado por Rossana',items:['Pantalón talla 28','Polo talla S','Short talla 28']},
+{f:1,n:'Rossana',items:['Pantalón talla 34','Polo talla L','Buzo talla L'],note:'Todos son referentes, cualquier regalo con cariño será bien recibido.'},
+{f:1,n:'Jeremi',items:['Carrito a control remoto','Polo talla M (blanco o gris)','Polera talla L (beige o negro)']},
+{f:1,n:'Astrid',by:'Enviado por Rossana',items:['Polo talla M','Pantalón talla 30','Buzo talla M']},
+{f:2,n:'Carol',tags:['Polo M','Pantalón 32','Zapato 37 blanco','Colores: negro, beige, blanco'],items:['Ropa','Algo de cuidado personal de Victoria\'s Secret o Aruma (hay de 50 soles)','Mochila negra bonita','Bolso pañalera de tela, no de cuero','Carcasa para Mi 11 Lite de color entero + protector de pantalla hidrogel súper resistente (los dos salen menos de 50)'],pics:['carol1','carol2','carol3']},
+{f:2,n:'Jhon',by:'Enviado por Carol',items:['Short de jean talla 32','Polo o casaca talla L, blanco o beige claro con diseños sutiles','Zapatillas blancas talla 41','Billetera','Lentes de sol negros con dorado','Carro a control remoto mediano o grande','Perfume de aroma varonil']},
+{f:2,n:'Cesar',items:['Reloj Invicta doradito, que combine con su color (puede ser de colores combinados, pero que lleve dorado) y con números, no palitos','O una Etiqueta Azul con su cajita y su vaso de regalo, para la colección']},
+{f:2,n:'Bella',items:['Vestido más o menos como estos modelos, verde, rojo o cualquier color','O una casaca de cuero'],pics:['bella1','bella2','bella3']},
+{f:2,n:'Frank'},
+{f:3,n:'Jhossep',items:['Pantalón de vestir talla 28','Blazer talla M, azul noche o cualquier color oscuro menos verde (a rayas o de color entero)','Zapatillas talla 39 o 40']},
+{f:3,n:'Tatiana',items:['Zapatillas blancas talla 35 (no de tela)','Casaca negra talla M','Pantalón cargo talla 28']},
+{f:3,n:'Oliver',items:['Pantalón talla 34 de dril stretch: verde cemento, acero o maroon bajo (no negro, azul ni clásico)','Casaca con capucha de franela','Camisa talla L con diseño, de jean, puede ser manga corta'],note:'Colores bonitos, no para viejitos.'},
+{f:3,n:'Reyna',by:'Enviado por Oliver',items:['Vestido que no sea muy escotado','Blusa talla L','Blazer en talla grande, para que se vea elegante']},
+{f:3,n:'Pamela',items:['Polos talla S: vino, negro, azul marino o crema','Casaca talla S (no polera)','Zapatos blancos talla 35'],pics:['pamela1','pamela2','pamela3']},
+{f:3,n:'Samuel',tags:['Talla M'],items:['Consolita retro portátil','Casaca negra con capucha y cierre','Teclado mecánico con luces RGB'],pics:['samuel1','samuel2']},
+{f:4,n:'Renato',items:['Figura coleccionable de los Caballeros del Zodiaco (armadura dorada)','Perfume','Short azul'],note:'Quizá encuentre algo más, seguirá pensando.',pics:['renato1','renato2']},
+{f:4,n:'Ester',items:['Perfume','Lentes de sol','Cartera o bolso mediano, bonito y juvenil']},
+{f:4,n:'Josue'}
+];
+const $=i=>document.getElementById(i);
+let fam=0,who='';
+const chip=(t,on,cls,a)=>`<button type="button" class="chip ${cls}" aria-pressed="${on}" ${a}>${t}</button>`;
+const card=p=>{
+ if(!p.items)return `<article class="card wait"><h3>${p.n}</h3><p>Aún no envía sus opciones.</p></article>`;
+ return `<article class="card"><h3>${p.n}</h3>${p.by?`<div class="by">${p.by}</div>`:''}
+ ${p.tags?`<div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+ <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+ ${p.note?`<div class="note">“${p.note}”</div>`:''}
+ ${p.pics?`<div class="pics">${p.pics.map(s=>`<button type="button" data-src="img/${s}.jpg" aria-label="Ver foto de ${p.n}"><img src="img/${s}.jpg" alt="Referencia de ${p.n}" loading="lazy"></button>`).join('')}</div>`:''}
+ </article>`};
+function draw(){
+ $('fams').innerHTML=chip('Todos',!fam&&!who,'fam','data-f="0"')+[1,2,3,4].map(f=>chip('Familia '+f,fam==f&&!who,'fam',`data-f="${f}"`)).join('');
+ $('people').innerHTML=D.filter(p=>!fam||p.f==fam).map(p=>chip(p.n,who==p.n,'','data-p="'+p.n+'"')).join('');
+ const sel=D.filter(p=>who?p.n==who:(!fam||p.f==fam));
+ $('list').innerHTML=sel.length?[1,2,3,4].map(f=>{const g=sel.filter(p=>p.f==f);return g.length?`${who?'':`<h2 class="fam-t">Familia ${f}</h2>`}<div class="grid">${g.map(card).join('')}</div>`:''}).join(''):'<p class="empty">No hay nadie aquí.</p>';
+}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const p=D.find(x=>x.n.toLowerCase()==h.toLowerCase());const m=h.match(/^familia-([1-4])$/);who=p?p.n:'';fam=p?p.f:m?+m[1]:0;draw()}
+function go(h){if(location.hash.slice(1)!==h){history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}fromHash();window.scrollTo({top:$('list').offsetTop-80,behavior:'smooth'})}
+$('fams').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)go(+b.dataset.f?'familia-'+b.dataset.f:'')});
+$('people').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)go(who==b.dataset.p?(fam?'familia-'+fam:''):b.dataset.p.toLowerCase())});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){$('zimg').src=b.dataset.src;try{$('zoom').showModal()}catch(_){}}});
+$('zclose').addEventListener('click',()=>$('zoom').close());
+$('zoom').addEventListener('click',e=>{if(e.target.id=='zoom')$('zoom').close()});
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
